@@ -1,0 +1,91 @@
+MONGO DB
+
+-mongo DB is a NOsql database.
+-datas stored in json like format.
+-not rows and coloumns saved as collection,documents,fields.
+
+diff btw Sql and NOsql
+data structure       Tables(rows and coloums)               collection(documents)
+Schema               fixed(predefined structure)            Dynamic(flrxible schema)
+Scalability          vertical(Add more powerto one server)  horizontal(add more servers easily)
+query language       Sql                                    MongoDB query language (mql)
+
+features:-
+-Data stored in BSON format(binary json format)
+    for easy fetching data and easy understanding for mechines
+-Schema-les
+-highPerfomance
+-Scalability
+-indexing
+-aggregation frameWork
+-Cross-plathform
+-integration with pograming languages
+
+data Types:-
+-string
+-number
+-boolean
+-array
+-object
+-date
+-Object id
+
+to create collection- 'USE' - use (collection name)
+
+
+CREATE operation
+-insertOne() -> to insert singledocument 
+-insertMany() -> to insert multipledocuments
+
+READ operation
+-Find() find all documents 
+   syntax: db.collectionName.find()
+-FindOne() find perticular documents
+    syntax: db.collectionName.findeOne()
+
+UPDATE operation
+-updateOne update single data
+  synatax
+-updateMany update morethan one data
+
+
+DELETE operation
+-DeleteOne() to delete sinlge documents
+-DeleteMany() delete multiple documents
+
+aggregation:-
+-used for processing data and to find its summmery
+-its a frameWork of MongoDB
+-sum,avarage,filter,grouping,sort,calculation etc..
+   pipelines
+   -allows us to process documents step by step using stages
+   -starts with '$' symbol eg:$sort,$match,$group etcc
+   syntax: db.collectiob.aggregate([
+    {stage1},
+    {stage2},
+    {stage3}
+   ])
+   methods:-
+   $match
+   -used for filtering documents
+   synstax:{$field:{field:{condition}}}
+   $group
+   -group documents by a field and calculate totals,avarage,counts etc
+   eg:-db.details.aggregate([
+    {$group:{__id:'$subject",avgMarks:{$avg    }}}
+    ])
+   -$project
+   -select or reshapefields
+   syntax:{$project:{field1:1,field2:1,__id:0}}
+
+
+indexing
+
+helps the data base to find the data faster similer to an index in a book.
+-without indexing--scans every documents
+-with indexing--directly locates data 
+
+*faster query highPerfomance
+*less cpu and memory usage
+*efficient for large collection
+*improves user expirience
